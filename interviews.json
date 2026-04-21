@@ -1,0 +1,228 @@
+{
+    "candidates": {
+        "kumar": {
+            "profile": {
+                "username": "kumar",
+                "email": "kumar@gmail.com",
+                "role": "candidate"
+            },
+            "attempts": [
+                {
+                    "attempt_id": "823eed04-fd72-445a-8e39-f212a16325d8",
+                    "started_at": "2026-04-08T02:16:51.151666Z",
+                    "updated_at": "2026-04-08T02:16:51.151666Z",
+                    "status": "Rejected",
+                    "recommendation": "Reject",
+                    "score": 0,
+                    "resume_excerpt": "PRASANTH S\nO+917539963805\nprasanthsp2112@gmail.com\nPrasanthSP21122002\nhttps://www.linkedin.com/in/prasanth-s-6bbb1 32bb2/492, Sathiya nagar,\nKPoosaripatti,\nMelkaradikuri post,\nKrishnagiri Dist-635001\nOBJECTIVE\nAspiring Front-End Developer andBack-End\nDeveloper with asolid foundation inHTML, SQL,\nJavascript, andBootstrap. Currently seeking an\ninternship opportunity toapply myskills inareal\nworld environment andcontribute todynamic web\ndevelopment projects. Enthusiastic about learning\nandgrowing inthefield ofwebdevelopment\nPROJECT\nSmart Toilet -IOT :\nIcreated anloTproject featuring anAutomated\nPublic Toilet System andaCorporation Water\nPurification Detection system, demonstrating my\nskills inintegrating hardware andsoftware for\npractical solutions.\nPortfolio Websites :\n\"Designed anddeveloped aseveral responsive web\nprojects using HTML,CSS,andJavaScript to\ncreate Interactive userexperiences.\"\nShopping -Anonline shopping forEcommerce\nWebsites:\n\"Designed anddeveloped aresponsive e-commerce\nwebsite formobile shopping andperfume ordering\nusing HTML, CSS,andJavaScript, featuring\ndynamic product listings, intuitive userinteractions,\nandarobust shopping cartsystem.\"\nINTERSHIP\nRole: WebDeveloper Intern atWMPCreative\nAgency.\nResponsibilities:\nBuilding dynamic webapplications.\nDeveloping anddesigning websites.\nCreating user-friendly websolutions.\nAssisting infront-end andback-end developmentACADEMIC PROFILE\n2021-2025\nP.S.V College OfEngineering &Technology\nBachelor Technology inInformation Technology\n[7.87 CGPAupto6thsemester]\n2020-2021\nGoverment HRSecSchool\nHSCwith71.21%\n2018-2019\nGoverment HighSchool\nSSLCwith 60%\nCERTIFICATION:\n01June2019\nDiploma inComputer Application\nIn2019, Icompleted aDiploma inComputer\nApplications, gaining skills inMSOffice, C\nprogramming, O0Pwith C++,andHTMLfor\nwebdevelopment. Thisprogram alsocovered\nessential internet usage techniques. Itprovided\nmewithasolid technical foundation anda\nstrong understanding ofkeyconcepts.\nSKILLS\nFront-End Language :\nHTML",
+                    "questions_answers": [],
+                    "responses": [],
+                    "skills": [],
+                    "video_metrics": {
+                        "eye_contact": 0,
+                        "sentiment": "neutral",
+                        "facial_expression": "neutral",
+                        "speech_clarity": "moderate",
+                        "confidence_level": "moderate",
+                        "face_count": 1,
+                        "multiple_faces": false
+                    },
+                    "feedback": "",
+                    "analysis": "",
+                    "completed_at": null,
+                    "recruiter_override": {
+                        "status": "Rejected",
+                        "note": "not good",
+                        "updated_by": "recruiter",
+                        "updated_at": "2026-04-08T02:18:06.658717Z"
+                    },
+                    "current_stage": "analysis",
+                    "question_count": 0
+                },
+                {
+                    "attempt_id": "fd4ebb6f-859b-41e3-846f-81f4e4eeb386",
+                    "started_at": "2026-04-08T02:59:10.819997Z",
+                    "updated_at": "2026-04-08T02:59:10.819997Z",
+                    "status": "In Progress",
+                    "recommendation": "Hold",
+                    "score": 0,
+                    "resume_excerpt": "PRASANTH S\nO+917539963805\nprasanthsp2112@gmail.com\nPrasanthSP21122002\nhttps://www.linkedin.com/in/prasanth-s-6bbb1 32bb2/492, Sathiya nagar,\nKPoosaripatti,\nMelkaradikuri post,\nKrishnagiri Dist-635001\nOBJECTIVE\nAspiring Front-End Developer andBack-End\nDeveloper with asolid foundation inHTML, SQL,\nJavascript, andBootstrap. Currently seeking an\ninternship opportunity toapply myskills inareal\nworld environment andcontribute todynamic web\ndevelopment projects. Enthusiastic about learning\nandgrowing inthefield ofwebdevelopment\nPROJECT\nSmart Toilet -IOT :\nIcreated anloTproject featuring anAutomated\nPublic Toilet System andaCorporation Water\nPurification Detection system, demonstrating my\nskills inintegrating hardware andsoftware for\npractical solutions.\nPortfolio Websites :\n\"Designed anddeveloped aseveral responsive web\nprojects using HTML,CSS,andJavaScript to\ncreate Interactive userexperiences.\"\nShopping -Anonline shopping forEcommerce\nWebsites:\n\"Designed anddeveloped aresponsive e-commerce\nwebsite formobile shopping andperfume ordering\nusing HTML, CSS,andJavaScript, featuring\ndynamic product listings, intuitive userinteractions,\nandarobust shopping cartsystem.\"\nINTERSHIP\nRole: WebDeveloper Intern atWMPCreative\nAgency.\nResponsibilities:\nBuilding dynamic webapplications.\nDeveloping anddesigning websites.\nCreating user-friendly websolutions.\nAssisting infront-end andback-end developmentACADEMIC PROFILE\n2021-2025\nP.S.V College OfEngineering &Technology\nBachelor Technology inInformation Technology\n[7.87 CGPAupto6thsemester]\n2020-2021\nGoverment HRSecSchool\nHSCwith71.21%\n2018-2019\nGoverment HighSchool\nSSLCwith 60%\nCERTIFICATION:\n01June2019\nDiploma inComputer Application\nIn2019, Icompleted aDiploma inComputer\nApplications, gaining skills inMSOffice, C\nprogramming, O0Pwith C++,andHTMLfor\nwebdevelopment. Thisprogram alsocovered\nessential internet usage techniques. Itprovided\nmewithasolid technical foundation anda\nstrong understanding ofkeyconcepts.\nSKILLS\nFront-End Language :\nHTML",
+                    "questions_answers": [],
+                    "responses": [],
+                    "skills": [
+                        "HTML",
+                        "CSS",
+                        "JavaScript",
+                        "SQL",
+                        "Bootstrap"
+                    ],
+                    "video_metrics": {
+                        "eye_contact": 0,
+                        "sentiment": "neutral",
+                        "facial_expression": "neutral",
+                        "speech_clarity": "moderate",
+                        "confidence_level": "moderate",
+                        "face_count": 1,
+                        "multiple_faces": false
+                    },
+                    "feedback": "",
+                    "analysis": "",
+                    "completed_at": null,
+                    "recruiter_override": null,
+                    "current_stage": "analysis",
+                    "question_count": 0
+                }
+            ],
+            "active_attempt": {
+                "attempt_id": "fd4ebb6f-859b-41e3-846f-81f4e4eeb386",
+                "started_at": "2026-04-08T02:59:10.819997Z",
+                "updated_at": "2026-04-08T03:03:26.650532Z",
+                "status": "Rejected",
+                "recommendation": "Reject",
+                "score": 20,
+                "resume_excerpt": "PRASANTH S\nO+917539963805\nprasanthsp2112@gmail.com\nPrasanthSP21122002\nhttps://www.linkedin.com/in/prasanth-s-6bbb1 32bb2/492, Sathiya nagar,\nKPoosaripatti,\nMelkaradikuri post,\nKrishnagiri Dist-635001\nOBJECTIVE\nAspiring Front-End Developer andBack-End\nDeveloper with asolid foundation inHTML, SQL,\nJavascript, andBootstrap. Currently seeking an\ninternship opportunity toapply myskills inareal\nworld environment andcontribute todynamic web\ndevelopment projects. Enthusiastic about learning\nandgrowing inthefield ofwebdevelopment\nPROJECT\nSmart Toilet -IOT :\nIcreated anloTproject featuring anAutomated\nPublic Toilet System andaCorporation Water\nPurification Detection system, demonstrating my\nskills inintegrating hardware andsoftware for\npractical solutions.\nPortfolio Websites :\n\"Designed anddeveloped aseveral responsive web\nprojects using HTML,CSS,andJavaScript to\ncreate Interactive userexperiences.\"\nShopping -Anonline shopping forEcommerce\nWebsites:\n\"Designed anddeveloped aresponsive e-commerce\nwebsite formobile shopping andperfume ordering\nusing HTML, CSS,andJavaScript, featuring\ndynamic product listings, intuitive userinteractions,\nandarobust shopping cartsystem.\"\nINTERSHIP\nRole: WebDeveloper Intern atWMPCreative\nAgency.\nResponsibilities:\nBuilding dynamic webapplications.\nDeveloping anddesigning websites.\nCreating user-friendly websolutions.\nAssisting infront-end andback-end developmentACADEMIC PROFILE\n2021-2025\nP.S.V College OfEngineering &Technology\nBachelor Technology inInformation Technology\n[7.87 CGPAupto6thsemester]\n2020-2021\nGoverment HRSecSchool\nHSCwith71.21%\n2018-2019\nGoverment HighSchool\nSSLCwith 60%\nCERTIFICATION:\n01June2019\nDiploma inComputer Application\nIn2019, Icompleted aDiploma inComputer\nApplications, gaining skills inMSOffice, C\nprogramming, O0Pwith C++,andHTMLfor\nwebdevelopment. Thisprogram alsocovered\nessential internet usage techniques. Itprovided\nmewithasolid technical foundation anda\nstrong understanding ofkeyconcepts.\nSKILLS\nFront-End Language :\nHTML",
+                "questions_answers": [
+                    {
+                        "question": "Can you explain the semantic meaning and practical benefits of using the `<article>` and `<section>` elements in HTML5?",
+                        "answer": "<header> \u2013 Defines introductory content or navigation.  <footer> \u2013 Defines footer content for a section or page.  <section> \u2013 Represents a thematic grouping of content.  <article> \u2013 Represents independent, self-contained content.  <aside> \u2013 Defines content indirectly related to the main content.  <nav> \u2013 Defines navigation links.  <main> \u2013 Represents the dominant content of the document.",
+                        "skill": "HTML"
+                    },
+                    {
+                        "question": "Can you explain the difference between `<div>` and `<span>` tags and provide an example of when you would use each?",
+                        "answer": "<section> <article>",
+                        "skill": "HTML"
+                    },
+                    {
+                        "question": "How would you approach optimizing CSS for performance on a large, complex website?",
+                        "answer": "not good",
+                        "skill": "CSS"
+                    },
+                    {
+                        "question": "Can you explain the difference between `display: inline`, `display: block`, and `display: inline-block` and provide a use case for each?",
+                        "answer": "block elements",
+                        "skill": "CSS"
+                    },
+                    {
+                        "question": "Can you explain the concept of closures in JavaScript and provide a practical example of when you might use one?",
+                        "answer": "script function",
+                        "skill": "JavaScript"
+                    }
+                ],
+                "responses": [
+                    "<header> \u2013 Defines introductory content or navigation.  <footer> \u2013 Defines footer content for a section or page.  <section> \u2013 Represents a thematic grouping of content.  <article> \u2013 Represents independent, self-contained content.  <aside> \u2013 Defines content indirectly related to the main content.  <nav> \u2013 Defines navigation links.  <main> \u2013 Represents the dominant content of the document.",
+                    "<section> <article>",
+                    "not good",
+                    "block elements",
+                    "script function"
+                ],
+                "skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "SQL",
+                    "Bootstrap"
+                ],
+                "video_metrics": {
+                    "eye_contact": 82,
+                    "sentiment": "negative",
+                    "facial_expression": "engaged",
+                    "speech_clarity": "moderate",
+                    "confidence_level": "moderate",
+                    "face_count": 1,
+                    "multiple_faces": false
+                },
+                "feedback": "# \ud83c\udfaf Interview Complete - Final Evaluation\n\n## Overall Performance\nThe candidate demonstrated a foundational understanding of some HTML concepts but struggled significantly with core CSS and JavaScript principles. The responses were often incomplete, irrelevant, or indicated a lack of knowledge.\n\n**Score: 2/10 (Needs Significant Development)**\n\n## \u2705 Strengths\n*   **HTML Element Awareness:** The candidate could list several HTML5 semantic elements and their basic purpose (Q1).\n*   **Attempted Differentiation:** In Q2, the candidate at least attempted to differentiate between `<div>` and `<span>` by referencing other HTML elements, suggesting some exposure to related concepts.\n\n## \ud83d\udcc8 Areas for Improvement\n*   **Understanding of HTML Semantic Elements:** The answer to Q1 was a list of semantic elements, not an explanation of the *difference* and *practical benefits* of `<article>` and `<section>` specifically.\n*   **CSS Fundamentals:** The responses to Q3 (\"not good\") and Q4 (\"block elements\") indicate a severe lack of understanding of fundamental CSS concepts and performance optimization.\n*   **JavaScript Concepts:** The answer to Q5 (\"script function\") is extremely vague and does not explain closures or their practical application.\n\n## \ud83d\udca1 Recommendations\n*   **Deepen HTML Knowledge:** Focus on understanding the *purpose* and *practical application* of semantic HTML elements, particularly how they improve accessibility and SEO. Practice using them in mock projects.\n*   **Master CSS Basics:** Thoroughly review CSS display properties (`inline`, `block`, `inline-block`), their behavior, and common use cases. Study CSS performance optimization techniques like minification, critical CSS, and efficient selectors.\n*   **Learn JavaScript Core Concepts:** Dedicate time to understanding fundamental JavaScript concepts like closures, scope, and asynchronous programming. Practice writing small, functional code examples to solidify understanding.\n\n## Final Remarks\nWhile the candidate showed some familiarity with HTML, the significant gaps in CSS and JavaScript knowledge, along with incomplete answers to specific questions, indicate that further focused learning and practice are essential. We encourage you to continue your development in these areas.",
+                "analysis": "The candidate has a basic awareness of some HTML elements but demonstrates significant gaps in understanding core CSS and JavaScript concepts. Answers were often incomplete, vague, or indicated a lack of knowledge, making them unsuitable for the role without substantial further development.",
+                "completed_at": "2026-04-08T03:03:28.752665Z",
+                "recruiter_override": null,
+                "current_stage": "completed",
+                "question_count": 5,
+                "rationale": "The candidate's performance indicates a foundational level of knowledge in HTML but a critical deficit in CSS and JavaScript, which are essential for the role. The answers provided were insufficient and did not demonstrate the required understanding or problem-solving ability. Significant further learning and practice are needed before they would be considered for a similar position.",
+                "strengths": [
+                    "Awareness of some HTML5 semantic elements",
+                    "Attempted to differentiate between `<div>` and `<span>`"
+                ],
+                "concerns": [
+                    "Lack of understanding of the practical benefits and differences of `<article>` and `<section>`",
+                    "Severe lack of understanding of fundamental CSS concepts (performance, display properties)",
+                    "Extremely vague understanding of JavaScript concepts like closures"
+                ]
+            },
+            "latest_result": {
+                "attempt_id": "fd4ebb6f-859b-41e3-846f-81f4e4eeb386",
+                "started_at": "2026-04-08T02:59:10.819997Z",
+                "updated_at": "2026-04-08T03:03:26.650532Z",
+                "status": "Rejected",
+                "recommendation": "Reject",
+                "score": 20,
+                "resume_excerpt": "PRASANTH S\nO+917539963805\nprasanthsp2112@gmail.com\nPrasanthSP21122002\nhttps://www.linkedin.com/in/prasanth-s-6bbb1 32bb2/492, Sathiya nagar,\nKPoosaripatti,\nMelkaradikuri post,\nKrishnagiri Dist-635001\nOBJECTIVE\nAspiring Front-End Developer andBack-End\nDeveloper with asolid foundation inHTML, SQL,\nJavascript, andBootstrap. Currently seeking an\ninternship opportunity toapply myskills inareal\nworld environment andcontribute todynamic web\ndevelopment projects. Enthusiastic about learning\nandgrowing inthefield ofwebdevelopment\nPROJECT\nSmart Toilet -IOT :\nIcreated anloTproject featuring anAutomated\nPublic Toilet System andaCorporation Water\nPurification Detection system, demonstrating my\nskills inintegrating hardware andsoftware for\npractical solutions.\nPortfolio Websites :\n\"Designed anddeveloped aseveral responsive web\nprojects using HTML,CSS,andJavaScript to\ncreate Interactive userexperiences.\"\nShopping -Anonline shopping forEcommerce\nWebsites:\n\"Designed anddeveloped aresponsive e-commerce\nwebsite formobile shopping andperfume ordering\nusing HTML, CSS,andJavaScript, featuring\ndynamic product listings, intuitive userinteractions,\nandarobust shopping cartsystem.\"\nINTERSHIP\nRole: WebDeveloper Intern atWMPCreative\nAgency.\nResponsibilities:\nBuilding dynamic webapplications.\nDeveloping anddesigning websites.\nCreating user-friendly websolutions.\nAssisting infront-end andback-end developmentACADEMIC PROFILE\n2021-2025\nP.S.V College OfEngineering &Technology\nBachelor Technology inInformation Technology\n[7.87 CGPAupto6thsemester]\n2020-2021\nGoverment HRSecSchool\nHSCwith71.21%\n2018-2019\nGoverment HighSchool\nSSLCwith 60%\nCERTIFICATION:\n01June2019\nDiploma inComputer Application\nIn2019, Icompleted aDiploma inComputer\nApplications, gaining skills inMSOffice, C\nprogramming, O0Pwith C++,andHTMLfor\nwebdevelopment. Thisprogram alsocovered\nessential internet usage techniques. Itprovided\nmewithasolid technical foundation anda\nstrong understanding ofkeyconcepts.\nSKILLS\nFront-End Language :\nHTML",
+                "questions_answers": [
+                    {
+                        "question": "Can you explain the semantic meaning and practical benefits of using the `<article>` and `<section>` elements in HTML5?",
+                        "answer": "<header> \u2013 Defines introductory content or navigation.  <footer> \u2013 Defines footer content for a section or page.  <section> \u2013 Represents a thematic grouping of content.  <article> \u2013 Represents independent, self-contained content.  <aside> \u2013 Defines content indirectly related to the main content.  <nav> \u2013 Defines navigation links.  <main> \u2013 Represents the dominant content of the document.",
+                        "skill": "HTML"
+                    },
+                    {
+                        "question": "Can you explain the difference between `<div>` and `<span>` tags and provide an example of when you would use each?",
+                        "answer": "<section> <article>",
+                        "skill": "HTML"
+                    },
+                    {
+                        "question": "How would you approach optimizing CSS for performance on a large, complex website?",
+                        "answer": "not good",
+                        "skill": "CSS"
+                    },
+                    {
+                        "question": "Can you explain the difference between `display: inline`, `display: block`, and `display: inline-block` and provide a use case for each?",
+                        "answer": "block elements",
+                        "skill": "CSS"
+                    },
+                    {
+                        "question": "Can you explain the concept of closures in JavaScript and provide a practical example of when you might use one?",
+                        "answer": "script function",
+                        "skill": "JavaScript"
+                    }
+                ],
+                "responses": [
+                    "<header> \u2013 Defines introductory content or navigation.  <footer> \u2013 Defines footer content for a section or page.  <section> \u2013 Represents a thematic grouping of content.  <article> \u2013 Represents independent, self-contained content.  <aside> \u2013 Defines content indirectly related to the main content.  <nav> \u2013 Defines navigation links.  <main> \u2013 Represents the dominant content of the document.",
+                    "<section> <article>",
+                    "not good",
+                    "block elements",
+                    "script function"
+                ],
+                "skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "SQL",
+                    "Bootstrap"
+                ],
+                "video_metrics": {
+                    "eye_contact": 82,
+                    "sentiment": "negative",
+                    "facial_expression": "engaged",
+                    "speech_clarity": "moderate",
+                    "confidence_level": "moderate",
+                    "face_count": 1,
+                    "multiple_faces": false
+                },
+                "feedback": "# \ud83c\udfaf Interview Complete - Final Evaluation\n\n## Overall Performance\nThe candidate demonstrated a foundational understanding of some HTML concepts but struggled significantly with core CSS and JavaScript principles. The responses were often incomplete, irrelevant, or indicated a lack of knowledge.\n\n**Score: 2/10 (Needs Significant Development)**\n\n## \u2705 Strengths\n*   **HTML Element Awareness:** The candidate could list several HTML5 semantic elements and their basic purpose (Q1).\n*   **Attempted Differentiation:** In Q2, the candidate at least attempted to differentiate between `<div>` and `<span>` by referencing other HTML elements, suggesting some exposure to related concepts.\n\n## \ud83d\udcc8 Areas for Improvement\n*   **Understanding of HTML Semantic Elements:** The answer to Q1 was a list of semantic elements, not an explanation of the *difference* and *practical benefits* of `<article>` and `<section>` specifically.\n*   **CSS Fundamentals:** The responses to Q3 (\"not good\") and Q4 (\"block elements\") indicate a severe lack of understanding of fundamental CSS concepts and performance optimization.\n*   **JavaScript Concepts:** The answer to Q5 (\"script function\") is extremely vague and does not explain closures or their practical application.\n\n## \ud83d\udca1 Recommendations\n*   **Deepen HTML Knowledge:** Focus on understanding the *purpose* and *practical application* of semantic HTML elements, particularly how they improve accessibility and SEO. Practice using them in mock projects.\n*   **Master CSS Basics:** Thoroughly review CSS display properties (`inline`, `block`, `inline-block`), their behavior, and common use cases. Study CSS performance optimization techniques like minification, critical CSS, and efficient selectors.\n*   **Learn JavaScript Core Concepts:** Dedicate time to understanding fundamental JavaScript concepts like closures, scope, and asynchronous programming. Practice writing small, functional code examples to solidify understanding.\n\n## Final Remarks\nWhile the candidate showed some familiarity with HTML, the significant gaps in CSS and JavaScript knowledge, along with incomplete answers to specific questions, indicate that further focused learning and practice are essential. We encourage you to continue your development in these areas.",
+                "analysis": "The candidate has a basic awareness of some HTML elements but demonstrates significant gaps in understanding core CSS and JavaScript concepts. Answers were often incomplete, vague, or indicated a lack of knowledge, making them unsuitable for the role without substantial further development.",
+                "completed_at": "2026-04-08T03:03:28.752665Z",
+                "recruiter_override": null,
+                "current_stage": "completed",
+                "question_count": 5,
+                "rationale": "The candidate's performance indicates a foundational level of knowledge in HTML but a critical deficit in CSS and JavaScript, which are essential for the role. The answers provided were insufficient and did not demonstrate the required understanding or problem-solving ability. Significant further learning and practice are needed before they would be considered for a similar position.",
+                "strengths": [
+                    "Awareness of some HTML5 semantic elements",
+                    "Attempted to differentiate between `<div>` and `<span>`"
+                ],
+                "concerns": [
+                    "Lack of understanding of the practical benefits and differences of `<article>` and `<section>`",
+                    "Severe lack of understanding of fundamental CSS concepts (performance, display properties)",
+                    "Extremely vague understanding of JavaScript concepts like closures"
+                ]
+            }
+        }
+    }
+}

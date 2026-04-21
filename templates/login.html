@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Job Interview Simulator</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.3), transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(72, 61, 139, 0.3), transparent 50%);
+            pointer-events: none;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        .gradient-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .gradient-btn:hover::before {
+            left: 100%;
+        }
+        
+        .gradient-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .gradient-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            background: #fafafa;
+        }
+        
+        .input-field:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+            background: white;
+        }
+
+        .input-group .btn {
+            border-radius: 0 12px 12px 0;
+            border: 2px solid #e0e0e0;
+            border-left: none;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .input-group .btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .input-group .input-field {
+            border-radius: 12px 0 0 12px;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ai-avatar {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .ai-avatar-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .ai-avatar-front {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 50px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .link-purple {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .link-purple::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: #764ba2;
+            transition: width 0.3s ease;
+        }
+
+        .link-purple:hover::after {
+            width: 100%;
+        }
+
+        .link-purple:hover {
+            color: #667eea;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading animation for button */
+        .gradient-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .gradient-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #cameraContainer {
+            margin: 10px auto;
+        }
+
+        .btn-check:checked + .btn-outline-primary {
+            background-color: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .btn-group .btn-outline-primary {
+            border-radius: 12px;
+        }
+
+        .btn-group .btn-outline-primary:first-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .btn-group .btn-outline-primary:last-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 30;
+        }
+
+        .top-nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            box-shadow: 0 18px 40px rgba(17, 24, 39, 0.18);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-pill-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+        }
+
+        .nav-pill-primary:hover {
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.34);
+        }
+
+        .nav-pill-soft {
+            color: #334155;
+            background: rgba(241, 245, 249, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .nav-pill-soft:hover {
+            color: #1e3a8a;
+            background: rgba(224, 231, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Particles.js Background -->
+    <div id="particles-js"></div>
+    <div class="top-nav">
+        <div class="top-nav-inner rounded-3xl px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a href="{{ url_for('landing') }}" class="nav-pill nav-pill-soft">Home</a>
+            <div class="d-flex flex-wrap align-items-center gap-2 small">
+                <a href="{{ url_for('register') }}" class="nav-pill nav-pill-soft">Register</a>
+                <a href="{{ url_for('recruiter_login') }}" class="nav-pill nav-pill-soft">Recruiter Login</a>
+                <a href="{{ url_for('candidate_dashboard') }}" class="nav-pill nav-pill-primary">Candidate Dashboard</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="glass-card p-5 position-relative" style="margin-top: 110px;">
+            <div class="ai-avatar">
+                <div class="ai-avatar-inner">
+                    <div class="ai-avatar-front">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-center mb-3 title-gradient">
+                AI Interview Simulator
+            </h2>
+            
+            <p class="text-center mb-4" style="color: #718096; font-size: 0.95rem;">
+                Login to practice with our AI-powered interview simulator
+            </p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST" action="/login" id="loginForm">
+                <div class="mb-4">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user me-2"></i>Username
+                    </label>
+                    <input type="text" 
+                           class="form-control input-field py-3 px-4" 
+                           id="username" 
+                           name="username" 
+                           required
+                           placeholder="Enter your username"
+                           autocomplete="username">
+                </div>
+
+                <!-- Step 1: Face Verification (Always Required First) -->
+                <div id="faceSection" class="mb-4">
+                    <label class="form-label">
+                        <i class="fas fa-camera me-2"></i>Step 1: Face Verification <span class="text-danger">*</span>
+                    </label>
+                    <div class="text-center">
+                        <div id="cameraContainer" style="position: relative; display: inline-block;">
+                            <video id="video" width="320" height="240" autoplay style="border-radius: 12px; display: none;"></video>
+                            <canvas id="canvas" width="320" height="240" style="border-radius: 12px; display: none;"></canvas>
+                            <div id="facePreview" style="display: none;">
+                                <img id="capturedFace" style="max-width: 320px; border-radius: 12px; border: 3px solid #667eea;">
+                                <div class="mt-2">
+                                    <i class="fas fa-check-circle text-primary me-2"></i>
+                                    <span class="text-primary fw-bold">Face Captured</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="retakeFace()">
+                                        <i class="fas fa-redo me-1"></i>Retake
+                                    </button>
+                                </div>
+                                <small class="text-muted d-block mt-1">
+                                    <i class="fas fa-info-circle me-1"></i>Verification will occur when you submit
+                                </small>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-primary" id="startCameraBtn" onclick="startCamera()">
+                                <i class="fas fa-camera me-2"></i>Start Camera & Verify Face
+                            </button>
+                            <button type="button" class="btn btn-success" id="captureFaceBtn" onclick="captureFace()" style="display: none;">
+                                <i class="fas fa-camera me-2"></i>Capture Face
+                            </button>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            <i class="fas fa-info-circle me-1"></i>Position your face and capture for verification
+                        </small>
+                    </div>
+                    <input type="hidden" id="faceData" name="faceData" required>
+                </div>
+
+                <!-- Step 2: Password (Shown After Face Verification) -->
+                <div id="passwordSection" style="display: none;">
+                    <div class="mb-4">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-2"></i>Step 2: Enter Password <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                            <input type="password" 
+                                   class="form-control input-field py-3 px-4" 
+                                   id="password" 
+                                   name="password" 
+                                   required
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password">
+                            <button class="btn btn-outline-secondary px-3" type="button" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn gradient-btn text-white w-100 py-3 mb-3 rounded-pill fw-bold">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+                
+                <div class="text-center mt-4">
+                    <p style="color: #718096;">
+                        Don't have an account? 
+                        <a href="{{ url_for('register') }}" class="link-purple">
+                            Register now
+                        </a>
+                    </p>
+                </div>
+                
+                
+                </div>
+            </form>
+        </div>
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Particles.js Configuration -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Form submission validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const faceData = document.getElementById('faceData').value;
+            const password = document.getElementById('password').value;
+            
+            if (!faceData) {
+                e.preventDefault();
+                alert('Please complete Step 1: Capture your face for verification.');
+                return false;
+            }
+            
+            if (!password) {
+                e.preventDefault();
+                alert('Please complete Step 2: Enter your password.');
+                return false;
+            }
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.classList.add('loading');
+            submitBtn.innerHTML = '<span style="opacity: 0;">Signing in...</span>';
+        });
+
+        // Face capture functionality
+        let stream = null;
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let capturedFace = document.getElementById('capturedFace');
+        let facePreview = document.getElementById('facePreview');
+
+        function switchLoginMethod(method) {
+            // This function is no longer needed since we removed the choice
+            // Keeping it for compatibility but it does nothing
+        }
+
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: 320, 
+                        height: 240,
+                        facingMode: 'user'
+                    } 
+                });
+                video.srcObject = stream;
+                
+                // Wait for video to be ready
+                video.onloadedmetadata = function() {
+                    video.play();
+                };
+                
+                video.style.display = 'block';
+                canvas.style.display = 'none';
+                facePreview.style.display = 'none';
+                document.getElementById('startCameraBtn').style.display = 'none';
+                document.getElementById('captureFaceBtn').style.display = 'inline-block';
+            } catch (err) {
+                console.error('Camera error:', err);
+                alert('Error accessing camera: ' + err.message + '\n\nPlease ensure:\n1. Camera is connected\n2. Browser has camera permission\n3. No other app is using the camera');
+            }
+        }
+
+        function captureFace() {
+            if (!video.srcObject) {
+                alert('Camera is not active. Please start the camera first.');
+                return;
+            }
+            
+            const context = canvas.getContext('2d');
+            
+            // Set canvas size to match video
+            canvas.width = video.videoWidth || 320;
+            canvas.height = video.videoHeight || 240;
+            
+            // Draw the current video frame to canvas
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // Convert canvas to base64
+            const imageData = canvas.toDataURL('image/jpeg', 0.9);
+            document.getElementById('faceData').value = imageData;
+            
+            // Show preview
+            capturedFace.src = imageData;
+            video.style.display = 'none';
+            facePreview.style.display = 'block';
+            document.getElementById('captureFaceBtn').style.display = 'none';
+            
+            // Stop camera
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            
+            // Show password section after face is captured
+            document.getElementById('passwordSection').style.display = 'block';
+            
+            // Scroll to password section
+            setTimeout(() => {
+                document.getElementById('passwordSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function retakeFace() {
+            document.getElementById('faceData').value = '';
+            facePreview.style.display = 'none';
+            video.style.display = 'none';
+            document.getElementById('startCameraBtn').style.display = 'inline-block';
+            document.getElementById('captureFaceBtn').style.display = 'none';
+            
+            // Hide password section when retaking face
+            document.getElementById('passwordSection').style.display = 'none';
+            document.getElementById('password').value = '';
+            
+            // Stop camera if running
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+        
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.6, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false } },
+                size: { value: 4, random: true, anim: { enable: true, speed: 2, size_min: 0.1, sync: false } },
+                line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
+                move: { 
+                    enable: true, 
+                    speed: 2, 
+                    direction: "none", 
+                    random: true, 
+                    straight: false, 
+                    out_mode: "out",
+                    bounce: false 
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 140, line_linked: { opacity: 0.8 } },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>

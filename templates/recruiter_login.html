@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Login - AI Job Interview Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.25), transparent 30%),
+                linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 30;
+        }
+
+        .top-nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            box-shadow: 0 18px 40px rgba(17, 24, 39, 0.18);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-pill-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+        }
+
+        .nav-pill-primary:hover {
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.34);
+        }
+
+        .nav-pill-soft {
+            color: #334155;
+            background: rgba(241, 245, 249, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .nav-pill-soft:hover {
+            color: #1e3a8a;
+            background: rgba(224, 231, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center px-4 py-10 text-white">
+    <div class="top-nav">
+        <div class="top-nav-inner rounded-3xl px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a href="{{ url_for('landing') }}" class="nav-pill nav-pill-soft">Home</a>
+            <div class="d-flex flex-wrap align-items-center gap-2 small">
+                <a href="{{ url_for('login') }}" class="nav-pill nav-pill-soft">Candidate Login</a>
+                <a href="{{ url_for('register') }}" class="nav-pill nav-pill-soft">Register</a>
+                <a href="{{ url_for('candidate_dashboard') }}" class="nav-pill nav-pill-primary">Candidate Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full max-w-lg glass rounded-3xl p-8 md:p-10" style="margin-top: 110px;">
+        <div class="flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-500/20 mx-auto mb-6">
+            <i class="fas fa-briefcase text-2xl text-sky-300"></i>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-3">Recruiter Login</h1>
+        <p class="text-slate-300 text-center mb-8">Access the candidate tracking and hiring dashboard.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="space-y-3 mb-6">
+                    {% for category, message in messages %}
+                        <div class="rounded-2xl px-4 py-3 text-sm {% if category == 'success' %}bg-emerald-500/15 text-emerald-200 border border-emerald-400/20{% else %}bg-rose-500/15 text-rose-200 border border-rose-400/20{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('recruiter_login') }}" class="space-y-5">
+            <div>
+                <label class="block text-sm font-medium text-slate-200 mb-2" for="username">Username</label>
+                <input id="username" name="username" type="text" required class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="recruiter">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-200 mb-2" for="password">Password</label>
+                <input id="password" name="password" type="password" required class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="Enter recruiter password">
+            </div>
+            <button type="submit" class="w-full rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-3 transition-colors">
+                Open Dashboard
+            </button>
+        </form>
+
+        <div class="mt-6 flex items-center justify-between text-sm text-slate-400">
+            <a href="{{ url_for('landing') }}" class="hover:text-white transition-colors">Back to home</a>
+            <a href="{{ url_for('login') }}" class="hover:text-white transition-colors">Candidate login</a>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-sky-400/15 bg-sky-500/10 p-4 text-sm text-sky-100">
+            Demo account is created automatically if no recruiter exists. Default password is controlled by `RECRUITER_PASSWORD` or falls back to `Recruit@123`.
+        </div>
+    </div>
+</body>
+</html>

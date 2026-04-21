@@ -1,0 +1,14 @@
+{
+    "recruiter": {
+        "password": "scrypt:32768:8:1$2cae0wnWz7TUoGXQ$b6fccb2bf14ff0fde0dfafabc6356b0dd9658d72186b41160c6480b9b3d60ed02df15768023a3d65c542da08128b8799ef804e70788e3ab30289c567ad90d929",
+        "email": "recruiter@local",
+        "face_registered": false,
+        "role": "recruiter"
+    },
+    "poorni": {
+        "password": "scrypt:32768:8:1$GnqpwA1qBCJ8M6CE$72e972217cb8ca3d637d4a027611eb8add101b9c2950163ce3f5d7cec4b14418ef7b294bb890fd4d0b4f6b0b62072ccba5a121a9da1cb7f62aec0970867292d4",
+        "email": "poornitc2003@gmail.com",
+        "face_registered": true,
+        "role": "candidate"
+    }
+}

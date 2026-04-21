@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard - AI Job Interview Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(34, 197, 94, 0.14), transparent 25%),
+                radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 25%),
+                linear-gradient(180deg, #08101f 0%, #0f172a 45%, #111827 100%);
+        }
+        .panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 9999px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-sky-300 mb-1">Recruitment Module</p>
+                <h1 class="text-2xl md:text-3xl font-bold">Recruiter Dashboard</h1>
+                <p class="text-slate-400 text-sm">Logged in as {{ recruiter_name }}</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('landing') }}" class="px-4 py-2 rounded-full border border-white/10 text-slate-200 hover:bg-white/5 transition-colors">Home</a>
+                <a href="{{ url_for('recruiter_logout') }}" class="px-4 py-2 rounded-full bg-sky-500 text-slate-950 font-semibold hover:bg-sky-400 transition-colors">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="space-y-3">
+                    {% for category, message in messages %}
+                        <div class="rounded-2xl px-4 py-3 text-sm {% if category == 'success' %}bg-emerald-500/15 text-emerald-200 border border-emerald-400/20{% else %}bg-rose-500/15 text-rose-200 border border-rose-400/20{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="panel rounded-3xl p-5">
+                <p class="text-slate-400 text-sm">Total Attempts</p>
+                <div class="text-3xl font-bold mt-2">{{ stats.total }}</div>
+            </div>
+            <div class="panel rounded-3xl p-5">
+                <p class="text-slate-400 text-sm">Selected</p>
+                <div class="text-3xl font-bold mt-2 text-emerald-300">{{ stats.selected }}</div>
+            </div>
+            <div class="panel rounded-3xl p-5">
+                <p class="text-slate-400 text-sm">Hold</p>
+                <div class="text-3xl font-bold mt-2 text-amber-300">{{ stats.hold }}</div>
+            </div>
+            <div class="panel rounded-3xl p-5">
+                <p class="text-slate-400 text-sm">Rejected / In Progress</p>
+                <div class="text-3xl font-bold mt-2 text-rose-300">{{ stats.rejected }} / {{ stats.in_progress }}</div>
+            </div>
+        </section>
+
+        <section class="panel rounded-3xl p-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold">Candidate Attempts</h2>
+                    <p class="text-slate-400 text-sm">Review answers, scores, feedback, and decision recommendations.</p>
+                </div>
+                <div class="text-sm text-slate-400">
+                    Status values are saved in <span class="text-slate-200">interviews.json</span>
+                </div>
+            </div>
+
+            {% if attempts %}
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    {% for attempt in attempts %}
+                        <article class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                                        <h3 class="text-xl font-semibold">{{ attempt.candidate_username }}</h3>
+                                        {% if attempt.status == 'Selected' %}
+                                            <span class="status-pill bg-emerald-400/15 text-emerald-200 border border-emerald-400/20">{{ attempt.status }}</span>
+                                        {% elif attempt.status == 'Hold' %}
+                                            <span class="status-pill bg-amber-400/15 text-amber-200 border border-amber-400/20">{{ attempt.status }}</span>
+                                        {% elif attempt.status == 'Rejected' %}
+                                            <span class="status-pill bg-rose-400/15 text-rose-200 border border-rose-400/20">{{ attempt.status }}</span>
+                                        {% else %}
+                                            <span class="status-pill bg-slate-400/15 text-slate-200 border border-slate-400/20">{{ attempt.status or 'In Progress' }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="text-sm text-slate-400">{{ attempt.candidate_email or 'No email saved' }}</p>
+                                    <p class="text-xs text-slate-500 mt-1">Attempt ID: {{ attempt.attempt_id }}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-500">Score</p>
+                                    <div class="text-3xl font-bold">{{ attempt.score if attempt.score is not none else '--' }}</div>
+                                    <p class="text-sm text-slate-400">Recommendation: <span class="text-slate-200">{{ attempt.recommendation or '--' }}</span></p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+                                <div class="rounded-2xl bg-white/5 p-4">
+                                    <p class="text-slate-400">Started</p>
+                                    <p class="text-slate-100 mt-1 break-all">{{ attempt.started_at or '--' }}</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/5 p-4">
+                                    <p class="text-slate-400">Completed</p>
+                                    <p class="text-slate-100 mt-1 break-all">{{ attempt.completed_at or 'In progress' }}</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/5 p-4">
+                                    <p class="text-slate-400">Questions Answered</p>
+                                    <p class="text-slate-100 mt-1">{{ attempt.questions_answers|length }}</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/5 p-4">
+                                    <p class="text-slate-400">Performance Summary</p>
+                                    <p class="text-slate-100 mt-1">{{ attempt.analysis or 'No summary available yet.' }}</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 mb-2">Question and Answer Log</h4>
+                                    <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                                        {% if attempt.questions_answers %}
+                                            {% for pair in attempt.questions_answers %}
+                                                <details class="rounded-2xl bg-white/5 p-4">
+                                                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
+                                                        <span class="font-medium text-slate-100">{{ pair.skill or 'General' }}</span>
+                                                        <span class="text-xs text-slate-400">Open</span>
+                                                    </summary>
+                                                    <div class="mt-3 space-y-2 text-sm text-slate-300">
+                                                        <p><span class="font-semibold text-slate-100">Q:</span> {{ pair.question }}</p>
+                                                        <p><span class="font-semibold text-slate-100">A:</span> {{ pair.answer }}</p>
+                                                    </div>
+                                                </details>
+                                            {% endfor %}
+                                        {% else %}
+                                            <div class="rounded-2xl bg-white/5 p-4 text-slate-400 text-sm">No answers recorded yet.</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="rounded-2xl bg-white/5 p-4">
+                                        <h4 class="font-semibold text-slate-100 mb-2">AI Feedback</h4>
+                                        <p class="text-sm text-slate-300 whitespace-pre-line">{{ attempt.feedback or 'Waiting for final feedback.' }}</p>
+                                    </div>
+                                    <div class="rounded-2xl bg-white/5 p-4">
+                                        <h4 class="font-semibold text-slate-100 mb-2">Rationale</h4>
+                                        <p class="text-sm text-slate-300">{{ attempt.rationale or 'No rationale available.' }}</p>
+                                        {% if attempt.strengths %}
+                                            <div class="mt-3">
+                                                <p class="font-semibold text-emerald-200 mb-1">Strengths</p>
+                                                <ul class="text-sm text-slate-300 space-y-1 list-disc pl-5">
+                                                    {% for item in attempt.strengths %}
+                                                        <li>{{ item }}</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        {% endif %}
+                                        {% if attempt.concerns %}
+                                            <div class="mt-3">
+                                                <p class="font-semibold text-rose-200 mb-1">Concerns</p>
+                                                <ul class="text-sm text-slate-300 space-y-1 list-disc pl-5">
+                                                    {% for item in attempt.concerns %}
+                                                        <li>{{ item }}</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl bg-white/5 p-4">
+                                    <h4 class="font-semibold text-slate-100 mb-2">Recruiter Override</h4>
+                                    <form method="POST" action="{{ url_for('update_candidate_status', candidate_username=attempt.candidate_username, attempt_id=attempt.attempt_id) }}" class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                                        <div>
+                                            <label class="block text-xs uppercase tracking-[0.2em] text-slate-400 mb-2" for="status-{{ loop.index }}">Status</label>
+                                            <select id="status-{{ loop.index }}" name="status" class="w-full rounded-2xl bg-slate-950 border border-white/10 px-4 py-3 text-white">
+                                                <option value="Selected" {% if attempt.status == 'Selected' %}selected{% endif %}>Selected</option>
+                                                <option value="Hold" {% if attempt.status == 'Hold' %}selected{% endif %}>Hold</option>
+                                                <option value="Rejected" {% if attempt.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs uppercase tracking-[0.2em] text-slate-400 mb-2" for="note-{{ loop.index }}">Note</label>
+                                            <input id="note-{{ loop.index }}" name="note" type="text" class="w-full rounded-2xl bg-slate-950 border border-white/10 px-4 py-3 text-white placeholder-slate-500" placeholder="Optional recruiter note">
+                                        </div>
+                                        <button type="submit" class="rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-3 transition-colors">Save Update</button>
+                                    </form>
+                                    <div class="mt-4 flex flex-wrap gap-3">
+                                        <a href="{{ url_for('download_candidate_report', candidate_username=attempt.candidate_username, attempt_id=attempt.attempt_id) }}" class="inline-flex items-center gap-2 rounded-2xl border border-white/10 px-4 py-3 text-sm text-slate-200 hover:bg-white/5 transition-colors">
+                                            <i class="fas fa-file-pdf"></i>
+                                            Download PDF Report
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="rounded-3xl border border-dashed border-white/10 bg-white/5 p-10 text-center">
+                    <i class="fas fa-inbox text-4xl text-slate-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold mb-2">No candidate attempts yet</h3>
+                    <p class="text-slate-400">Candidate interviews will appear here once they upload a resume and complete the test.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
